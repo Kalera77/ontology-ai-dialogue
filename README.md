@@ -657,8 +657,8 @@ ontology/
 
 1. Клонировать репозиторий:  
    ```bash
-   git clone https://github.com/yourusername/pragmatic-pedant.git
-   cd pragmatic-pedant
+   git clone https://github.com/Kalera77/ontology-ai-dialogue.git
+   cd ontology-ai-dialogue
    ```
 
 2. Создать файл `.env` на основе `.env.example` (указать секретные ключи, пароли).  
