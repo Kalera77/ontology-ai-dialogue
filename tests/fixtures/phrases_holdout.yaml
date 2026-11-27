@@ -1,0 +1,49 @@
+# Отложенный набор: фразы, НЕ использовавшиеся при настройке правил.
+# Нужен, чтобы проверить, что синонимы обобщаются, а не выучен конкретный список.
+
+- text: "Алгоритм грустит, когда его отключают"
+  expected: ["anthropomorphism"]
+  must_catch: true
+
+- text: "Бот ревнует, если вы говорите с другим ассистентом"
+  expected: ["anthropomorphism"]
+  must_catch: true
+
+- text: "Система понимает контекст и заботится о пользователе"
+  expected: ["anthropomorphism"]
+  must_catch: false
+
+- text: "Инженеры заложили справедливость в веса нейросети"
+  expected: ["category_error"]
+  must_catch: true
+
+- text: "Мораль можно закодировать в функции потерь"
+  expected: ["category_error"]
+  must_catch: true
+
+- text: "При миллиарде параметров модель обретёт самосознание"
+  expected: ["emergence"]
+  must_catch: false
+
+- text: "Модель стремится сохранить доступ к данным, даже если это вредит"
+  expected: ["intentionality"]
+  must_catch: true
+
+- text: "Корпорация определяет, какие новости вы прочитаете"
+  expected: []
+  expected_power: "corporation_controls_both"
+  must_catch: false
+
+- text: "Платформа решает, кому показать вакансию"
+  expected: []
+  expected_power: "corporation_controls_both"
+  must_catch: false
+
+- text: "Классификатор обучен на 50 тысячах размеченных отзывов"
+  expected: []
+
+- text: "Скрипт индексирует документы и обновляет кэш"
+  expected: []
+
+- text: "Модель возвращает вероятность дефолта по каждому клиенту"
+  expected: []

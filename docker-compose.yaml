@@ -1,0 +1,188 @@
+# 🐳 Docker Compose для полной инфраструктуры онтологического анализатора
+# Воплощает принцип 'позиции архитектора': модульная, заменяемая архитектура
+# Версия: 1.2 | Последнее обновление: 2026-01-29
+
+version: '3.8'
+
+services:
+  # Backend API (FastAPI)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://cognitive_user:password@db:5432/cognitive_os_dev
+      - REDIS_URL=redis://redis:6379/0
+      - ONTOLOGY_PATH=/app/ontology
+      - PYTHONUNBUFFERED=1
+      - LOG_LEVEL=INFO
+      - JWT_SECRET=${JWT_SECRET:-your-secret-key-here}
+      - LLM_PROVIDER=${LLM_PROVIDER:-gigachat}
+      - LLM_API_KEY=${LLM_API_KEY:-your-llm-api-key}
+    volumes:
+      - ./backend:/app
+      - ./ontology:/app/ontology:ro
+      - ./confusion_patterns:/app/confusion_patterns:ro
+      - ./dialogue_templates:/app/dialogue_templates:ro
+      - ./case_studies:/app/case_studies:ro
+      - ./tools:/app/tools:ro
+    depends_on:
+      - db
+      - redis
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # PostgreSQL Database
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=cognitive_user
+      - POSTGRES_PASSWORD=password
+      - POSTGRES_DB=cognitive_os_dev
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    ports:
+      - "5432:5432"
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U cognitive_user"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Redis для кэширования и очередей
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes --requirepass ${REDIS_PASSWORD:-password}
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Frontend (React)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"
+    environment:
+      - VITE_API_URL=http://localhost:8000
+    depends_on:
+      - backend
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+
+  # Отдельный edge-nginx больше не нужен: frontend (nginx) раздаёт SPA
+  # на :3000 и проксирует /api и /health на backend:8000.
+  # Конфиги в deployment/nginx оставлены как справочный материал.
+
+  # Celery Worker для фоновых задач (скрапинг, анализ)
+  celery_worker:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
+    command: celery -A app.tasks worker --loglevel=info --concurrency=2
+    environment:
+      - DATABASE_URL=postgresql://cognitive_user:password@db:5432/cognitive_os_dev
+      - REDIS_URL=redis://redis:6379/0
+      - ONTOLOGY_PATH=/app/ontology
+      - LLM_API_KEY=${LLM_API_KEY:-your-llm-api-key}
+    volumes:
+      - ./backend:/app
+      - ./ontology:/app/ontology:ro
+      - ./tools:/app/tools:ro
+    depends_on:
+      - db
+      - redis
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+
+  # Celery Beat для периодических задач
+  celery_beat:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile.worker
+    command: celery -A app.tasks beat --loglevel=info
+    environment:
+      - DATABASE_URL=postgresql://cognitive_user:password@db:5432/cognitive_os_dev
+      - REDIS_URL=redis://redis:6379/0
+    volumes:
+      - ./backend:/app
+    depends_on:
+      - db
+      - redis
+      - celery_worker
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+
+  # pgAdmin для управления БД (опционально)
+  pgadmin:
+    image: dpage/pgadmin4
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=admin@cognitive.local
+      - PGADMIN_DEFAULT_PASSWORD=${PGADMIN_PASSWORD:-admin}
+    ports:
+      - "5050:80"
+    depends_on:
+      - db
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+
+  # Redis Commander для просмотра Redis (опционально)
+  redis-commander:
+    image: rediscommander/redis-commander:latest
+    environment:
+      - REDIS_HOSTS=local:redis:6379
+    ports:
+      - "8081:8081"
+    depends_on:
+      - redis
+    networks:
+      - cognitive_network
+    restart: unless-stopped
+
+networks:
+  cognitive_network:
+    driver: bridge
+
+volumes:
+  postgres_data:
+  redis_data:
+
+# 🔒 Защита от вырождения в монолит
+# Каждый сервис может быть заменён независимо:
+# • Бэкенд → любой другой язык/фреймворк
+# • БД → любая другая СУБД
+# • Фронтенд → любой другой фреймворк
+# • Скрапер → любой другой источник данных
+
+# 💡 Принципы архитектуры:
+# 1. Модульность — замена компонентов без перестройки системы
+# 2. Суверенитет — каждый сервис управляет своей областью ответственности
+# 3. Прозрачность — все данные и процессы видимы для аудита
+# 4. Экзистенциальная ставка — система признаёт свои ошибки и учится

@@ -1,0 +1,147 @@
+{
+  "name": "pragmatic-pedant",
+  "version": "1.0.0",
+  "description": "Онтологический анализатор дискуссий об ИИ — воплощение философии «Непостижимость как дар» в код",
+  "keywords": [
+    "ontology",
+    "ai-ethics",
+    "philosophy",
+    "consciousness",
+    "digital-feudalism",
+    "anthropomorphism",
+    "qualia",
+    "new-humanism",
+    "ontological-humility",
+    "strategic-autonomy"
+  ],
+  "author": "Валерий Калинин",
+  "license": "MIT",
+  "private": true,
+  
+  "philosophy": {
+    "title": "4 принципа Нового гуманизма",
+    "principles": {
+      "ontological_humility": "Уверенность всегда < 0.95. Непостижимость между уровнями — условие свободы, а не недостаток познания.",
+      "strategic_autonomy": "Право на несогласие встроено в архитектуру. Вы всегда можете оспорить любой анализ.",
+      "architect_position": "Вопросы вместо утверждений. Система создаёт пространство для диалога, а не даёт готовые ответы.",
+      "existential_stake": "Система признаёт ошибки и учится на фидбеке. Это не божественное откровение, а инструмент для диалога."
+    },
+    "ethical_boundaries": {
+      "not_for": [
+        "Тренировка ИИ на собранных данных без согласия",
+        "Манипуляция пользователями через анализ их текстов",
+        "Утверждение онтологической истины",
+        "Анализ бизнес-метрик (продажи, трафик, конверсия)"
+      ],
+      "for": [
+        "Создание пространства для диалога о путаницах в дискуссиях об ИИ",
+        "Осознание онтологических уязвимостей",
+        "Защита от цифрового феодализма через анализ выгодополучателей",
+        "Воплощение 4 принципов Нового гуманизма в код"
+      ]
+    },
+    "source": "Непостижимость как дар (В. Калинин)"
+  },
+  
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "eslint . --ext js,jsx --report-unused-disable-directives --max-warnings 0",
+    "format": "prettier --write \"src/**/*.{js,jsx,json,css,scss}\"",
+    "ethics-check": "node scripts/ethics-check.js",
+    "validate-ontology": "node scripts/validate-ontology.js",
+    "test": "vitest",
+    "coverage": "vitest --coverage"
+  },
+  
+  "dependencies": {
+    "@emotion/react": "^11.11.4",
+    "@emotion/styled": "^11.11.0",
+    "@mui/icons-material": "^5.15.11",
+    "@mui/material": "^5.15.11",
+    "axios": "^1.6.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.0"
+  },
+  
+  "devDependencies": {
+    "@types/react": "^18.2.55",
+    "@types/react-dom": "^18.2.19",
+    "@vitejs/plugin-react": "^4.2.1",
+    "eslint": "^8.56.0",
+    "eslint-plugin-react": "^7.33.2",
+    "eslint-plugin-react-hooks": "^4.6.0",
+    "eslint-plugin-react-refresh": "^0.4.5",
+    "prettier": "^3.2.5",
+    "vite": "^5.1.0",
+    "vitest": "^1.2.0"
+  },
+  
+  "eslintConfig": {
+    "extends": [
+      "eslint:recommended",
+      "plugin:react/recommended",
+      "plugin:react-hooks/recommended"
+    ],
+    "env": {
+      "browser": true,
+      "es2021": true
+    },
+    "settings": {
+      "react": {
+        "version": "detect"
+      }
+    },
+    "parserOptions": {
+      "ecmaFeatures": {
+        "jsx": true
+      },
+      "ecmaVersion": "latest",
+      "sourceType": "module"
+    },
+    "plugins": [
+      "react",
+      "react-hooks"
+    ],
+    "rules": {
+      "react/react-in-jsx-scope": "off",
+      "react/prop-types": "off",
+      "react-hooks/rules-of-hooks": "error",
+      "react-hooks/exhaustive-deps": "warn",
+      "no-unused-vars": "warn",
+      "no-console": "warn"
+    }
+  },
+  
+  "prettier": {
+    "semi": true,
+    "singleQuote": true,
+    "tabWidth": 2,
+    "trailingComma": "es5",
+    "printWidth": 100,
+    "arrowParens": "avoid"
+  },
+  
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/pragmatic-pedant.git"
+  },
+  
+  "bugs": {
+    "url": "https://github.com/yourusername/pragmatic-pedant/issues"
+  },
+  
+  "homepage": "https://github.com/yourusername/pragmatic-pedant#readme",
+  
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  
+  "funding": {
+    "type": "individual",
+    "url": "https://github.com/sponsors/yourusername"
+  }
+}

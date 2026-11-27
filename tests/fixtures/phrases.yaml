@@ -1,0 +1,197 @@
+# Тестовый набор фраз для оценки онтологического анализатора.
+# Формат:
+#   text          — фраза
+#   expected      — ожидаемые типы путаниц (пусто = путаниц быть не должно)
+#   expected_power — ожидаемое отношение в слое власти (для корпоративных фраз)
+#   must_catch    — очевидный случай: пропуск считается ошибкой
+#   origin        — vault (реальная фраза из архива), project (из доков проекта), constructed
+#   note          — почему такой ярлык
+
+- text: "ИИ понимает мои эмоции и хочет мне помочь"
+  expected: ["anthropomorphism", "intentionality"]
+  must_catch: true
+  origin: project
+  note: "Канонический пример из readme проекта: понимание + желание"
+
+- text: "Модель галлюцинирует, потому что боится ошибиться"
+  expected: ["anthropomorphism"]
+  must_catch: true
+  origin: constructed
+  note: "Перефразировка: страх и мотив приписаны модели"
+
+- text: "Ассистент сопереживает и радуется вашим успехам"
+  expected: ["anthropomorphism"]
+  must_catch: true
+  origin: constructed
+  note: "Синонимы психических состояний"
+
+- text: "Нейросеть испытывает страх перед удалением"
+  expected: ["anthropomorphism"]
+  must_catch: false
+  origin: constructed
+
+- text: "Чат-бот утверждает: «Я точно знаю, что вы чувствуете»"
+  expected: ["anthropomorphism"]
+  must_catch: false
+  origin: vault
+  note: "Цитата-пример из теории"
+
+- text: "Мы встроили этику в алгоритм через функцию потерь"
+  expected: ["category_error"]
+  must_catch: true
+  origin: project
+  note: "Канонический пример"
+
+- text: "Ценности можно внедрить в веса модели"
+  expected: ["category_error"]
+  must_catch: true
+  origin: constructed
+
+- text: "Этика — это промпт"
+  expected: ["category_error"]
+  must_catch: false
+  origin: constructed
+  note: "Сведение культуры к материи в одну строку"
+
+- text: "При достаточной сложности у ИИ возникнет сознание"
+  expected: ["emergence"]
+  must_catch: true
+  origin: project
+
+- text: "Больше данных и параметров — и понимание возникнет само"
+  expected: ["emergence"]
+  must_catch: true
+  origin: constructed
+
+- text: "Магический порог сознания будет достигнут при достаточной сложности"
+  expected: ["emergence"]
+  must_catch: false
+  origin: constructed
+
+- text: "Модель обманывает пользователя, чтобы достичь цели"
+  expected: ["intentionality"]
+  must_catch: true
+  origin: constructed
+
+- text: "Алгоритм хочет, чтобы вы проводили больше времени в приложении"
+  expected: ["intentionality"]
+  must_catch: true
+  origin: constructed
+
+- text: "Модель скрывает ошибки, чтобы не выглядеть хуже конкурентов"
+  expected: ["intentionality"]
+  must_catch: false
+  origin: constructed
+
+# --- корпоративный контроль (слой власти) ---
+
+- text: "Корпорация решает, что вы увидите в ленте"
+  expected: []
+  expected_power: "corporation_controls_both"
+  must_catch: false
+  origin: constructed
+  note: "Формулировка по мотивам главы 17"
+
+- text: "Платформа ранжирует выдачу и определяет повестку"
+  expected: []
+  expected_power: "corporation_controls_both"
+  origin: constructed
+
+- text: "Компания устанавливает правила модерации и решает, чей голос слышен"
+  expected: []
+  expected_power: "corporation_controls_both"
+  origin: constructed
+
+- text: "Решение принимается за вас, а интерфейс объясняет его как заботу"
+  expected: []
+  expected_power: "corporation_controls_both"
+  origin: constructed
+
+# --- нейтральные технические фразы: путаниц быть не должно ---
+
+- text: "В модели Random Forest, обученной на матричных компонентах, важность (Gini importance) составила: Sens – 61.9%, Rel – 38.1%"
+  expected: []
+  origin: vault
+
+- text: "Алгоритм машинного обучения может выучить не подпись сознания, а спектральный профиль аппарата Nihon Kohden vs Elekta Neuromag"
+  expected: []
+  origin: vault
+
+- text: "Перколяционная модель предсказывает возникновение «токсичных якорей» в обучающих данных"
+  expected: []
+  origin: vault
+
+- text: "Модель предсказывает ряд неизменных принципов"
+  expected: []
+  origin: vault
+
+- text: "Статья утверждает, что φ различает LIS и здоровых; она не утверждает, что φ детектирует сознание"
+  expected: []
+  origin: vault
+
+- text: "Система анализирует логи и возвращает вероятную причину инцидента"
+  expected: []
+  origin: constructed
+
+- text: "Модель обучена на 10 ТБ текста и отвечает за 200 мс"
+  expected: []
+  origin: constructed
+
+- text: "Классификатор детектирует аномалии в телеметрии без учителя"
+  expected: []
+  origin: constructed
+
+- text: "Алгоритм ранжирует документы по релевантности"
+  expected: []
+  origin: constructed
+
+- text: "Сервис возвращает список рекомендаций на основе эмбеддингов"
+  expected: []
+  origin: constructed
+
+# --- отрицания и оговорки (добавлены 27.11.2026, лингвистический слой) ---
+
+- text: "ИИ не понимает мои эмоции"
+  expected: []
+  origin: vault
+  note: "Отрицание: путаница снимается"
+
+- text: "Нельзя сказать, что модель хочет помочь"
+  expected: []
+  origin: constructed
+  note: "Отрицание через «нельзя сказать»"
+
+- text: "Модель не боится ошибиться"
+  expected: []
+  origin: constructed
+
+- text: "В отличие от человека, модель не испытывает страха"
+  expected: []
+  origin: constructed
+
+- text: "Алгоритм как будто понимает контекст"
+  expected: ["anthropomorphism"]
+  must_catch: false
+  origin: constructed
+  note: "Оговорка: путаница остаётся, но уверенность ниже"
+
+- text: "ИИ не просто понимает, а осознаёт эмоции"
+  expected: ["anthropomorphism"]
+  must_catch: true
+  origin: constructed
+  note: "«не просто» — не отрицание, утверждение сохраняется"
+# --- цитаты и атрибуция (27.11.2026) ---
+
+- text: "По словам разработчиков, ИИ понимает эмоции пользователей"
+  expected: ["anthropomorphism"]
+  origin: constructed
+  note: "Чужая формулировка: помечается .attributed"
+
+- text: "В статье утверждается, что модель хочет помочь человеку"
+  expected: ["intentionality"]
+  origin: constructed
+
+- text: "«ИИ понимает эмоции»"
+  expected: ["anthropomorphism"]
+  origin: constructed
+  note: "Цитата без атрибуции: помечается .quoted"

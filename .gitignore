@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+env/
+*.egg-info/
+build/
+dist/
+
+# Тесты и кэши
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Секреты и локальные данные
+.env
+.env.*
+!.env.example
+*.sqlite3
+*.db
+data/
+logs/
+
+# Отчёты прогонов и снимки
+reports/
+*.zip
+*.log
+
+# Редакторы и ОС
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Frontend
+node_modules/
+frontend/dist/
+
+# Корпуса цитат: чужие тексты, не публикуются
+tests/fixtures/news_*.yaml
+tests/fixtures/quotes_*.yaml
+!tests/fixtures/phrases.yaml
+!tests/fixtures/phrases_holdout.yaml

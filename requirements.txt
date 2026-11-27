@@ -1,0 +1,7 @@
+# Минимальный набор для локального запуска CLI, API и Streamlit-интерфейса.
+# Полный стек (Postgres, Redis, Celery) — в backend/app/requirements.txt.
+fastapi==0.110.0
+uvicorn[standard]==0.27.1
+pydantic==2.6.3
+PyYAML==6.0.1
+streamlit==1.31.1
