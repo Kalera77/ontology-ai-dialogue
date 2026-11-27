@@ -1,5 +1,7 @@
 # Прагматичный зануда
 
+[![tests](https://github.com/Kalera77/ontology-ai-dialogue/actions/workflows/tests.yml/badge.svg)](https://github.com/Kalera77/ontology-ai-dialogue/actions/workflows/tests.yml)
+
 **Онтологический анализатор дискуссий об искусственном интеллекте.**
 Берёт фразу об ИИ и показывает, где она смешивает уровни: приписывает
 машине психику, встраивает этику прямо в код, путает оптимизацию с
