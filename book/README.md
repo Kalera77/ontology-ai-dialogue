@@ -5,7 +5,7 @@
 Полный текст книги — [`index.html`](index.html). Откройте его в браузере
 или скачайте: файл самодостаточный, стили и оглавление внутри.
 
-**Читать онлайн:** <https://raw.githack.com/Kalera77/ontology-ai-dialogue/main/book/index.html>
+**Читать онлайн:** <https://kalera77.github.io/ontology-ai-dialogue/>
 
 ## О чём
 

@@ -71,7 +71,7 @@ API: `uvicorn backend.app.main:app --reload`, документация на `/do
 Полный текст книги — в [`book/index.html`](book/index.html). Скачайте файл
 и откройте в браузере: стили и оглавление внутри, интернет не нужен.
 
-**Читать онлайн:** <https://raw.githack.com/Kalera77/ontology-ai-dialogue/main/book/index.html>
+**Читать онлайн:** <https://kalera77.github.io/ontology-ai-dialogue/>
 
 Текст распространяется по CC BY-NC-ND 4.0 — читать и делиться целиком можно,
 изменять и продавать нельзя. Если хотите поддержать автора, книга есть
